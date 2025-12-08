@@ -1,0 +1,18 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+use App\Http\Controllers\MerchController;
+
+Route::get('/merch', [MerchController::class, 'mostrar'])->name('merch.mostrar');
+Route::post('/merch', [MerchController::class, 'procesar'])->name('merch.procesar');
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/merch', function () {
+    return view('merch.formulario');
+})->name('merch.formulario');
+
